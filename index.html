@@ -5,7 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Membership Form</title>
     <link rel="stylesheet" href="styles.css">
+    <script>
+    function doSubmit()
+    {
+      if (validateText() == false)
+      {
+        alert("Required data missing in the text fields");
+        return;
+      }
+      if (validateRadio() == false)
+      {
+        alert("Please select a membership type");
+        return;
+      }
+      alert("Your registration has been submitted.");
+      return;
+    }
+
+    function validateText()
+    {
+      var form = document.forms["membership-form"];
+      if (form["first-name"].value.length == 0) return false;
+      if (form["last-name"].value.length == 0) return false;
+      if (form["email"].value.length == 0) return false;
+      if (form["password"].value.length == 0) return false;
+      return true;
+    }
+
+    function validateRadio()
+    {
+      var form = document.forms["membership-form"];
+      if (form["membership-type"][0].checked) return true;
+      if (form["membership-type"][1].checked) return true;
+      if (form["membership-type"][2].checked) return true;
+      return false;
+    }
+
+    </script>
 </head>
+
 <body>
     <form id="membership-form">
         <h2>Membership Registration</h2>
@@ -34,7 +72,8 @@
             <input type="radio" id="vip" name="membership-type" value="vip">
             <label for="vip">VIP</label>
         </div>
-        <button type="submit">Register</button>
+        <button type="submit" onclick="doSubmit()">Register</button>
+       
     </form>
 </body>
 </html>
